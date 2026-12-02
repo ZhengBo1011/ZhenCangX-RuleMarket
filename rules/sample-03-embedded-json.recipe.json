@@ -4,7 +4,7 @@
   "meta": {
     "id": "demo.embedded-json",
     "name": "示例③ 嵌入 JSON（jsonParse + 通配符 + 下载头）",
-    "author": "帧藏X 官方示例",
+    "author": "帧惜X 官方示例",
     "version": "1.0.0",
     "description": "小红书式配方：页面 HTML 内嵌 JSON（window.__INITIAL_STATE__）→ 正则截取 → jsonParse 解析 → JSONPath 动态键通配取直链 → output.media 携带 Referer 防盗链头。"
   },

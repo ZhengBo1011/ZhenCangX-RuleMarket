@@ -4,7 +4,7 @@
   "meta": {
     "id": "demo.live.rooms",
     "name": "直播间流提取（函数+循环）",
-    "author": "帧藏X 官方示例",
+    "author": "帧惜X 官方示例",
     "version": "1.0.0",
     "description": "用声明式函数挑选最优流，用有界循环遍历候选线路；演示 functions / foreach / output.media headers 的组合。"
   },

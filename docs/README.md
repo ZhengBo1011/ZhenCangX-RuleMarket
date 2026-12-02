@@ -12,7 +12,7 @@
 | 确认自己的"免登录"规则是否越线 | [RULE_GUIDE.md](../RULE_GUIDE.md) §五（合法的"跳过登录"） | 5 分钟 |
 | 提 PR 前自检 | `node tools/validate-rules.mjs rules` + [RULE_GUIDE.md](../RULE_GUIDE.md) §六 | 5 分钟 |
 | 了解"复制 GitHub 地址就能导入"能不能做、怎么做 | [RULE_SOURCE_SPEC.md](./RULE_SOURCE_SPEC.md) | 20 分钟 |
-| 查规则语言的完整语法（算子全集、引用空间、资源上限） | 帧藏X 工程内 `docs/14-13-3规则模块与声明式规则语言参考.md` | 参考 |
+| 查规则语言的完整语法（算子全集、引用空间、资源上限） | 帧惜X 工程内 `docs/14-13-3规则模块与声明式规则语言参考.md` | 参考 |
 
 ---
 

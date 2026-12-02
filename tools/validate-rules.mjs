@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /*
- * 帧藏X 规则市场 · 规则静态校验器
+ * 帧惜X 规则市场 · 规则静态校验器
  *
- * 职责：对 rules/*.json（帧藏 Recipe 2.0 单文件规则）与 *.zrule（信封包）做**收录要件**校验，
+ * 职责：对 rules/*.json（帧惜 Recipe 2.0 单文件规则）与 *.zrule（信封包）做**收录要件**校验，
  *      把 RULE_GUIDE.md 第四节的"要素要求"从人工承诺变成机器闸门。
  *
  * 边界（务必诚实）：本脚本只做**结构**校验，不能替代真机调试台验证。
@@ -182,7 +182,7 @@ function checkAuth(file, auth) {
 }
 
 /**
- * 校验单条帧藏 Recipe 2.0 规则。
+ * 校验单条帧惜 Recipe 2.0 规则。
  * @param {string} file 文件名
  * @param {any} doc 规则对象
  */
