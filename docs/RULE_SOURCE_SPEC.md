@@ -26,7 +26,7 @@
 ## 零、一句话结论
 
 **"复制任意 GitHub 项目地址 → 立即可用的规则"不可能做到。**
-不是工程能力不足，而是帧惜X 引擎是**声明式 Recipe，不执行任何代码**
+不是工程能力不足，而是中枢Download 引擎是**声明式 Recipe，不执行任何代码**
 （合规基线，见 `docs/15`、`docs/17` §1），而 GitHub 上绝大多数下载项目是
 **代码**（Python/JS 提取器、签名算法、浏览器驱动爬虫）。
 
@@ -49,7 +49,7 @@
 
 ## 一、现状：仓库地址今天为什么用不了
 
-在帧惜X 规则中心「从网络导入」粘贴 `https://github.com/owner/repo`：
+在中枢Download 规则中心「从网络导入」粘贴 `https://github.com/owner/repo`：
 
 1. `RulePackageImporter.fetch` 取回的是 **GitHub 的 HTML 页面**（不是规则 JSON）；
 2. `RulePackageImporter.fromText` 解析失败 → 回退方言识别 → 全部不匹配；
@@ -217,8 +217,8 @@ http.resolve($input.url) → extract.regex(idPattern) → 变量 id
 - `manifest.source` 记 THIRD_PARTY；
 - `meta.description` 自动追加：`由服务声明自动合成，服务地址 X，作者 Y`；
 - 规则详情页顶部展示同一句标注——用户任何时候都能看出"这条规则不是我手写的，
-  也不是帧惜X 官方的，而是来自某个服务的声明"；
-- 服务失效/字段变更时，用户知道该找**服务作者**，而不是找帧惜X。
+  也不是中枢Download 官方的，而是来自某个服务的声明"；
+- 服务失效/字段变更时，用户知道该找**服务作者**，而不是找中枢Download。
 
 ---
 
@@ -290,7 +290,7 @@ http.resolve($input.url) → extract.regex(idPattern) → 变量 id
 5. 仓库文件树扫描（GitHub Contents API）：
    *.zrule / *.recipe.json → 逐个走正常导入（全部默认停用，列给用户挑）
 6. 提取器源码识别（已有能力）：yt-dlp `_VALID_URL` / gallery-dl `pattern` → 脚手架
-7. 都没有 → 明确告知「这是代码项目，帧惜X 不执行脚本，无法直接转换」，
+7. 都没有 → 明确告知「这是代码项目，中枢Download 不执行脚本，无法直接转换」，
    并给出：该项目 README 中接口地址/字段路径的常见位置 + 字段对照表 + 模板链接
 ```
 
@@ -307,7 +307,7 @@ http.resolve($input.url) → extract.regex(idPattern) → 变量 id
 
 ## 六、方言（Format Adapter）扩展路线
 
-现有方言：帧惜原生、gallery-dl、yt-dlp、streamlink。可扩展的**数据型**格式：
+现有方言：中枢Download原生、gallery-dl、yt-dlp、streamlink。可扩展的**数据型**格式：
 
 | 格式 | 可转换部分 | 分级 |
 |---|---|---|

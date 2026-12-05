@@ -4,7 +4,7 @@
   "meta": {
     "id": "cc.xiaohongshu.video",
     "name": "小红书视频笔记解析",
-    "author": "帧惜X 官方规则",
+    "author": "中枢Download 官方规则",
     "version": "1.1.0",
     "description": "支持分享短链（xhslink.cn / xhslink.com）与网页直链，可直接粘贴完整分享文案（自动提取链接）。跟随 302 取落地页，从页面内嵌 __INITIAL_STATE__ 提取视频直链、作者与发布时间，并携带防盗链头下载。仅覆盖视频笔记（图文/直播暂不支持，会如实上报）；小红书页面结构或反爬策略变更后本规则可能需更新。"
   },

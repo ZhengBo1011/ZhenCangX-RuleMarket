@@ -4,7 +4,7 @@
   "meta": {
     "id": "demo.shortlink-resolve",
     "name": "示例② 短链展开（http.resolve + 模板拼接）",
-    "author": "帧惜X 官方示例",
+    "author": "中枢Download 官方示例",
     "version": "1.0.0",
     "description": "抖音式配方的前半段：分享短链 302 展开取内容 ID，再用模板串拼接接口地址。http.resolve 产出最终生效 URL（$step.N 即该 URL）。"
   },

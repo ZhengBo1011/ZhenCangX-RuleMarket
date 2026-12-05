@@ -37,7 +37,7 @@
   "meta": {
     "id": "com.zhencangx.douyin.service",   // ① 全局唯一
     "name": "抖音视频解析（解析服务）",
-    "author": "帧惜X 官方规则",              // ② 必填且真实可追溯
+    "author": "中枢Download 官方规则",              // ② 必填且真实可追溯
     "version": "1.0.0",                     // ③ 三段数字；改内容必须 +1
     "description": "…"                      // ④ 写清：覆盖范围 / 需要什么凭据 / 何时会失效
   },
