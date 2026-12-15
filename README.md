@@ -28,7 +28,7 @@
 | **抖音视频解析（解析服务）** | **主推**。短链展开 → 调解析服务 → 输出**无水印**直链 + 标题 / 发布者 / 发布时间 / 封面 | **是**（解析服务 API Key，自定义档案 `douyin-service`） | `https://raw.githubusercontent.com/ZhengBo1011/ZhenCangX-RuleMarket/main/rules/douyin.recipe.json` | 2026-10-01 |
 | 抖音视频解析（本机服务） | 指向你在本机/局域网自建的服务（默认 `127.0.0.1:8080`），需在规则中心开启「访问本机与局域网」授权 | 否（自建实例若开鉴权需自行加头） | `https://raw.githubusercontent.com/ZhengBo1011/ZhenCangX-RuleMarket/main/rules/douyin-local.recipe.json` | 2026-10-01 |
 | 抖音视频解析（匿名降级说明） | 不触网，仅如实说明「为什么匿名解析不了」及解决办法。适合暂时不想配密钥的用户 | 否 | `https://raw.githubusercontent.com/ZhengBo1011/ZhenCangX-RuleMarket/main/rules/douyin-anonymous.recipe.json` | 2026-10-01 |
-| X（推特）无登录解析（社区规则） | 全程匿名不登录：guest 访客令牌 + 公开 GraphQL 主通道，FxTwitter 公开镜像备通道；逐变体多码率 mp4 直链并标注**分辨率 / 码率 / 编码**（H.264 等，媒体库档位排序生效）+ 标题 / 作者 / 封面 / 发布日期（双通道取值）。敏感、受保护等仅登录可见内容会如实上报受限。需中枢Download 1.5.x 及以上（档位信息依赖 `output.media` 扩展字段） | 否（启用时需同意「携带凭据头」——发送的 `Authorization` / `x-guest-token` 均为 X 网页客户端公开常量，非个人凭据） | `https://raw.githubusercontent.com/ZhengBo1011/ZhenCangX-RuleMarket/main/rules/x-nologin-rule-package.zrule` | 2026-10-06 |
+| X（推特）无登录解析（社区规则） | 全程匿名不登录：guest 访客令牌 + 公开 GraphQL 主通道，FxTwitter 公开镜像备通道；逐变体多码率 mp4 直链并标注**分辨率 / 码率 / 编码**（H.264 等，媒体库档位排序生效）+ 标题 / 作者 / 封面 / 发布日期（双通道取值）。敏感、受保护等仅登录可见内容会如实上报受限。需中枢Download 1.5.x 及以上（档位信息依赖 `output.media` 扩展字段） | 否（启用时需同意「携带凭据头」——发送的 `Authorization` / `x-guest-token` 均为 X 网页客户端公开常量，非个人凭据） | `https://raw.githubusercontent.com/ZhengBo1011/ZhenCangX-RuleMarket/main/rules/x-nologin-rule-package.zrule` | 2026-12-15 |
 
 ### 关于抖音：为什么必须经解析服务？
 
