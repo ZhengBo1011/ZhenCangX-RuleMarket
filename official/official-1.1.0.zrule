@@ -1,0 +1,149 @@
+{
+  "format": "zhencangx.official.v1",
+  "manifest": {
+    "schemaVersion": "1.0",
+    "moduleId": "official.zhencangx",
+    "moduleVersion": "1.1.0",
+    "name": "官方规则",
+    "description": "由用户手动导入的官方链接解析规则。",
+    "author": "中枢Download 官方",
+    "source": "GITHUB",
+    "license": "SEE_LICENSE",
+    "homepage": "https://github.com/ZhengBo1011/ZhenCangX-RuleMarket",
+    "supportedPlatforms": [
+      "telegram",
+      "bilibili",
+      "x"
+    ],
+    "entryRules": [],
+    "capabilities": [
+      "network",
+      "auth_reference",
+      "cookie",
+      "html_parse",
+      "json_parse",
+      "media_resolve",
+      "redirect"
+    ],
+    "credentialProfiles": [
+      "bilibili-main",
+      "x-main"
+    ],
+    "implementation": "official_legacy",
+    "priority": 1000
+  },
+  "platformRules": [
+    {
+      "ruleVersion": "2024.11.1",
+      "platform": 1,
+      "endpoints": {
+        "webPreview": "https://t.me/s/{channel}",
+        "playUrl": "https://t.me/{channel}/{postId}"
+      },
+      "headers": {
+        "referer": "https://t.me/",
+        "userAgent": "Mozilla/5.0 (HarmonyOS; HubDownload) AppleWebKit/537.36"
+      },
+      "linkPatterns": [
+        "^https?://t\\.me/s/[A-Za-z0-9_]{4,}",
+        "^https?://t\\.me/[A-Za-z0-9_]{4,}/[0-9]+"
+      ],
+      "qualityMap": [
+        {
+          "id": "video",
+          "label": "VIDEO"
+        },
+        {
+          "id": "photo",
+          "label": "PHOTO"
+        }
+      ]
+    },
+    {
+      "ruleVersion": "2025.04.1",
+      "platform": 2,
+      "endpoints": {
+        "playUrl": "https://api.bilibili.com/x/player/wbi/playurl",
+        "webPreview": "https://api.bilibili.com/x/web-interface/view"
+      },
+      "headers": {
+        "referer": "https://www.bilibili.com/",
+        "origin": "https://www.bilibili.com",
+        "userAgent": "Mozilla/5.0 (HarmonyOS; HubDownload) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36"
+      },
+      "linkPatterns": [
+        "^https?://(www\\.)?bilibili\\.com/video/BV[A-Za-z0-9]{8,}",
+        "^https?://(www\\.)?bilibili\\.com/video/av[0-9]+",
+        "^https?://b23\\.tv/[A-Za-z0-9]+"
+      ],
+      "qualityMap": [
+        {
+          "id": "120",
+          "label": "2160P"
+        },
+        {
+          "id": "116",
+          "label": "1080P60"
+        },
+        {
+          "id": "112",
+          "label": "1080P+"
+        },
+        {
+          "id": "80",
+          "label": "1080P"
+        },
+        {
+          "id": "64",
+          "label": "720P"
+        },
+        {
+          "id": "32",
+          "label": "480P"
+        },
+        {
+          "id": "16",
+          "label": "360P"
+        }
+      ]
+    },
+    {
+      "ruleVersion": "2025.09.1",
+      "platform": 3,
+      "endpoints": {
+        "webPreview": "https://cdn.syndication.twimg.com/tweet-result",
+        "guestToken": "https://api.twitter.com/1.1/guest/activate.json",
+        "playUrl": "https://api.twitter.com/1.1/statuses/show.json",
+        "graphql": "https://x.com/i/api/graphql/2ICDjqPd81tulZcYrtpTuQ/TweetResultByRestId"
+      },
+      "headers": {
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "referer": "https://x.com/",
+        "origin": "https://x.com"
+      },
+      "linkPatterns": [
+        "^https?://(www\\.|mobile\\.)?x\\.com/[A-Za-z0-9_]{1,20}/status/[0-9]+",
+        "^https?://(www\\.|mobile\\.)?twitter\\.com/[A-Za-z0-9_]{1,20}/status/[0-9]+",
+        "^https?://t\\.co/[A-Za-z0-9]+"
+      ],
+      "qualityMap": [
+        {
+          "id": "2177000",
+          "label": "1080P"
+        },
+        {
+          "id": "832000",
+          "label": "720P"
+        },
+        {
+          "id": "832001",
+          "label": "480P"
+        },
+        {
+          "id": "320000",
+          "label": "360P"
+        }
+      ]
+    }
+  ]
+}
