@@ -74,7 +74,7 @@
 
 #### X 无登录规则历史版本
 
-以下为原版存档。与当前版共用模块 ID，导入后会切换同一模块的版本，不能并行启用。旧版依赖的接口可能已变化，恢复当前版可重新导入上表中的链接。
+1.0.0、1.1.0 已使用独立模块 ID，名称中标有版本号，解析逻辑保持原样。可与 1.4.0 同时安装。在规则中心将要测试的版本设为当前规则即可切换。此前导入过旧存档的用户请重新导入以下链接。
 
 - [导入 1.0.0](https://raw.githubusercontent.com/ZhengBo1011/ZhenCangX-RuleMarket/main/rules/archive/x-nologin/1.0.0/x-nologin-rule-package.zrule)
 - [导入 1.1.0](https://raw.githubusercontent.com/ZhengBo1011/ZhenCangX-RuleMarket/main/rules/archive/x-nologin/1.1.0/x-nologin-rule-package.zrule)
