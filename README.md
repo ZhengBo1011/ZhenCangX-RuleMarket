@@ -36,7 +36,7 @@
 | **抖音视频解析（解析服务）** | **主推**。短链展开 → 调解析服务 → 输出**无水印**直链 + 标题 / 发布者 / 发布时间 / 封面 | **是**（解析服务 API Key，自定义档案 `douyin-service`） | `https://raw.githubusercontent.com/ZhengBo1011/ZhenCangX-RuleMarket/main/rules/douyin.recipe.json` | 2026-10-01 |
 | 抖音视频解析（本机服务） | 指向你在本机/局域网自建的服务（默认 `127.0.0.1:8080`），需在规则中心开启「访问本机与局域网」授权 | 否（自建实例若开鉴权需自行加头） | `https://raw.githubusercontent.com/ZhengBo1011/ZhenCangX-RuleMarket/main/rules/douyin-local.recipe.json` | 2026-10-01 |
 | 抖音视频解析（匿名降级说明） | 不触网，仅如实说明「为什么匿名解析不了」及解决办法。适合暂时不想配密钥的用户 | 否 | `https://raw.githubusercontent.com/ZhengBo1011/ZhenCangX-RuleMarket/main/rules/douyin-anonymous.recipe.json` | 2026-10-01 |
-| X（推特）无登录解析（社区规则） | **1.3.0** · X 公开 GraphQL、FxTwitter、VxTwitter 依次尝试，支持多清晰度 MP4 和引用推文 | 无需登录。启用时需允许「携带凭据头」，详见下方说明 | `https://raw.githubusercontent.com/ZhengBo1011/ZhenCangX-RuleMarket/main/rules/x-nologin-rule-package.zrule` | 2026-12-26 |
+| X（推特）无登录解析（社区规则） | **1.4.0** · 支持多清晰度 MP4、转发、嵌套引用和视频卡片，可识别带敏感提示的公开媒体 | 无需登录。启用时需允许「携带凭据头」，详见下方说明 | `https://raw.githubusercontent.com/ZhengBo1011/ZhenCangX-RuleMarket/main/rules/x-nologin-rule-package.zrule` | 2026-12-26 |
 
 ### 关于抖音：为什么必须经解析服务？
 
@@ -57,11 +57,15 @@
 > 你的链接会经该服务解析，请自行评估信任与隐私；在意隐私请改用「本机服务」规则。
 > 本机自建可参考 [Evil0ctal/Douyin_TikTok_Download_API](https://github.com/Evil0ctal/Douyin_TikTok_Download_API)（docker 起一个即可）。
 
-### X（推特）无登录解析 1.3.0
+### X（推特）无登录解析 1.4.0
 
-这条社区规则用于解析公开推文中的视频。已安装旧版的用户可用上表原链接重新导入，确认版本为 **1.3.0**，启用后打开「优先于内置解析」。
+这条社区规则用于解析公开推文中的视频。已安装旧版的用户可用上表原链接重新导入，确认版本为 **1.4.0**，启用后打开「优先于内置解析」。
 
-规则先查询 X 公开 GraphQL。未取得可用 MP4 时，依次尝试 [FxTwitter](https://github.com/FxEmbed/FxEmbed)（`api.fxtwitter.com`）和 VxTwitter（`api.vxtwitter.com`）。每个通道优先读取原帖，再检查一层引用帖。若 X 明确返回受保护（`Protected`），规则立即停止，不再请求镜像。
+规则先查询 X 公开 GraphQL。未取得可用 MP4 时，依次尝试 [FxTwitter](https://github.com/FxEmbed/FxEmbed)（`api.fxtwitter.com`）和 VxTwitter（`api.vxtwitter.com`）。各通道优先读取当前推文的视频，再检查响应中附带的转发和引用内容，不会递归请求其他帖子。
+
+**1.4.0 新增**　可识别转发中的原帖、转发内的引用、二层引用，以及统一卡片和播放器卡片中的 X 视频。补充 FxTwitter 变体列表和 VxTwitter 备用地址列表。仅提取 `video.twimg.com` 的 HTTPS MP4。
+
+带有敏感提示的推文，只要公开响应中提供 MP4，仍可解析。若 X 明确要求登录、年龄验证或标记为受保护，规则停止匿名请求，不再把该推文 ID 发给镜像。镜像拒绝请求也不会单独判定为私密账号。
 
 - **画质与格式**　支持多个 MP4 清晰度，按接口提供的数据提取分辨率、码率、编码、标题、作者、封面和发布时间。只有图片或 m3u8 播放列表时会继续尝试下一通道。规则本身不展开 HLS。
 - **请求与隐私**　「携带凭据头」用于向 X 发送公开客户端标识和临时访客令牌。社区规则不读取个人登录 Cookie。第三方镜像可见推文 ID、请求 IP 和客户端标识。
