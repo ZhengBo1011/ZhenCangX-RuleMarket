@@ -36,7 +36,7 @@
 | **抖音视频解析（解析服务）** | **主推**。短链展开 → 调解析服务 → 输出**无水印**直链 + 标题 / 发布者 / 发布时间 / 封面 | **是**（解析服务 API Key，自定义档案 `douyin-service`） | `https://raw.githubusercontent.com/ZhengBo1011/ZhenCangX-RuleMarket/main/rules/douyin.recipe.json` | 2026-10-01 |
 | 抖音视频解析（本机服务） | 指向你在本机/局域网自建的服务（默认 `127.0.0.1:8080`），需在规则中心开启「访问本机与局域网」授权 | 否（自建实例若开鉴权需自行加头） | `https://raw.githubusercontent.com/ZhengBo1011/ZhenCangX-RuleMarket/main/rules/douyin-local.recipe.json` | 2026-10-01 |
 | 抖音视频解析（匿名降级说明） | 不触网，仅如实说明「为什么匿名解析不了」及解决办法。适合暂时不想配密钥的用户 | 否 | `https://raw.githubusercontent.com/ZhengBo1011/ZhenCangX-RuleMarket/main/rules/douyin-anonymous.recipe.json` | 2026-10-01 |
-| X（推特）无登录解析（社区规则） | 全程匿名不登录：guest 访客令牌 + 公开 GraphQL 主通道，FxTwitter 公开镜像备通道；逐变体多码率 mp4 直链并标注**分辨率 / 码率 / 编码**（H.264 等，媒体库档位排序生效）+ 标题 / 作者 / 封面 / 发布日期（双通道取值）。敏感、受保护等仅登录可见内容会如实上报受限。需中枢Download 1.5.x 及以上（档位信息依赖 `output.media` 扩展字段） | 否（启用时需同意「携带凭据头」——发送的 `Authorization` / `x-guest-token` 均为 X 网页客户端公开常量，非个人凭据） | `https://raw.githubusercontent.com/ZhengBo1011/ZhenCangX-RuleMarket/main/rules/x-nologin-rule-package.zrule` | 2026-12-15 |
+| X（推特）无登录解析（社区规则） | **1.3.0** · X 公开 GraphQL、FxTwitter、VxTwitter 依次尝试，支持多清晰度 MP4 和引用推文 | 无需登录。启用时需允许「携带凭据头」，详见下方说明 | `https://raw.githubusercontent.com/ZhengBo1011/ZhenCangX-RuleMarket/main/rules/x-nologin-rule-package.zrule` | 2026-12-26 |
 
 ### 关于抖音：为什么必须经解析服务？
 
@@ -57,29 +57,16 @@
 > 你的链接会经该服务解析，请自行评估信任与隐私；在意隐私请改用「本机服务」规则。
 > 本机自建可参考 [Evil0ctal/Douyin_TikTok_Download_API](https://github.com/Evil0ctal/Douyin_TikTok_Download_API)（docker 起一个即可）。
 
-### 关于 X（推特）无登录解析：能做什么、不能做什么
+### X（推特）无登录解析 1.3.0
 
-**适用人群**：X 账号被平台限制登录、无法在应用内登录，但仍想下载自己**本来就能看到的公开视频**的用户。
-这正是中枢Download 官方规则包 X 解析的匿名通道之外的一条**社区兜底**（规则由社区维护，与中枢Download 官方开发无关）。
+这条社区规则用于解析公开推文中的视频。已安装旧版的用户可用上表原链接重新导入，确认版本为 **1.3.0**，启用后打开「优先于内置解析」。
 
-**两条通道，都只走平台/社区对匿名访客开放的公开出口**（实现思路与 [yt-dlp](https://github.com/yt-dlp/yt-dlp)、
-[FxTwitter](https://github.com/FxEmbed/FxEmbed) 等开源项目一致，感谢这些维护者）：
+规则先查询 X 公开 GraphQL。未取得可用 MP4 时，依次尝试 [FxTwitter](https://github.com/FxEmbed/FxEmbed)（`api.fxtwitter.com`）和 VxTwitter（`api.vxtwitter.com`）。每个通道优先读取原帖，再检查一层引用帖。若 X 明确返回受保护（`Protected`），规则立即停止，不再请求镜像。
 
-1. **主通道 · X 公开 GraphQL**：公开 Web Bearer 换取临时访客令牌 → `TweetResultByRestId`，
-   逐变体提取推文全部 mp4 直链及其**分辨率 / 码率 / 编码**（媒体库显示 `H.264 · 2.1 Mbps · 1280×720`
-   这类档位信息并参与排序）+ 标题 / 作者 / 封面 / 发布时间；
-2. **备通道 · FxTwitter 公开镜像**：主通道未取得视频时自动改走 `api.fxtwitter.com`（第三方公共实例，
-   限流 1000 次/分/IP，可自托管后改规则里的域名），宽高与发布时间（秒级时间戳）同样齐备。
-
-两条通道都会输出发布时间（GraphQL 的 `created_at` 日期串由引擎自动换算），媒体库信息行完整展示
-「发布者 · 平台 · 发布日期」。档位信息依赖中枢Download 1.5.x 的 `output.media` 扩展字段。
-
-**边界（如实说明）**：只覆盖**公开推文**。敏感（NSFW）、受保护、仅登录可见的内容，匿名通道本就拿不到
-——规则会如实上报受限原因，不会伪装成失败或绕过任何访问控制。已删除推文与纯图文推文会得到明确提示。
-
-**维护**：X 前端发版可能更换 GraphQL 的 `queryId`。失效时**改规则文件即可修复，无需升级 App**：
-从 X 网页版开发者工具的请求里取最新 queryId，更新规则 `variables.queryId` 后重新导入（或提 PR 升版本号）。
-
+- **画质与格式**　支持多个 MP4 清晰度，按接口提供的数据提取分辨率、码率、编码、标题、作者、封面和发布时间。只有图片或 m3u8 播放列表时会继续尝试下一通道。规则本身不展开 HLS。
+- **请求与隐私**　「携带凭据头」用于向 X 发送公开客户端标识和临时访客令牌。社区规则不读取个人登录 Cookie。第三方镜像可见推文 ID、请求 IP 和客户端标识。
+- **访问权限**　匿名查询只能读取公开可用的内容。支持自动切换的应用可在明确需要登录时，由已获授权的官方模块使用本人会话重查。单独更新规则不会为旧版应用增加这一能力。旧版用户可停用社区规则，使用有查看权限的账号登录后尝试内置解析。
+- **失败排查**　遇到限流请稍后重试。请求超时、DNS 或 TLS 错误可能中断解析。已取得直链后发生的下载错误不会自动切换镜像。
 
 ## 📎 社区共享文档
 
