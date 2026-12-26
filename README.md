@@ -72,6 +72,13 @@
 - **访问权限**　匿名查询只能读取公开可用的内容。支持自动切换的应用可在明确需要登录时，由已获授权的官方模块使用本人会话重查。单独更新规则不会为旧版应用增加这一能力。旧版用户可停用社区规则，使用有查看权限的账号登录后尝试内置解析。
 - **失败排查**　遇到限流请稍后重试。请求超时、DNS 或 TLS 错误可能中断解析。已取得直链后发生的下载错误不会自动切换镜像。
 
+#### X 无登录规则历史版本
+
+以下为原版存档。与当前版共用模块 ID，导入后会切换同一模块的版本，不能并行启用。旧版依赖的接口可能已变化，恢复当前版可重新导入上表中的链接。
+
+- [导入 1.0.0](https://raw.githubusercontent.com/ZhengBo1011/ZhenCangX-RuleMarket/main/rules/archive/x-nologin/1.0.0/x-nologin-rule-package.zrule)
+- [导入 1.1.0](https://raw.githubusercontent.com/ZhengBo1011/ZhenCangX-RuleMarket/main/rules/archive/x-nologin/1.1.0/x-nologin-rule-package.zrule)
+
 ## 📎 社区共享文档
 
 **[中枢Download 规则共享文档（金山文档）](https://www.kdocs.cn/l/cn40bZCWccah)** —— 社区协作收集的
