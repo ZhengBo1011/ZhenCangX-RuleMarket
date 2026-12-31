@@ -10,7 +10,12 @@
 
 ## 官方规则包（中枢Download 1.6.5 起）
 
-应用不再预装官方解析规则。首次使用或从旧版升级后，打开「我的 → 规则中心 → 从 GitHub 导入官方规则」，导入成功后手动启用。也可[下载官方包 1.1.0](https://raw.githubusercontent.com/ZhengBo1011/ZhenCangX-RuleMarket/main/official/official-1.1.0.zrule)后从本地导入。请保留原文件，修改后无法通过应用校验。
+应用不再预装官方解析规则。首次使用或从旧版升级后，打开「我的 → 规则中心 → 从 GitHub 导入示例规则」，导入成功后手动启用；已安装后可直接在规则中心点「更新」原地同步最新版，无需删除重装。也可手动下载原文件后从本地导入：
+
+- **中枢Download 1.8.1 及以上**：[下载官方包 1.2.0](https://raw.githubusercontent.com/ZhengBo1011/ZhenCangX-RuleMarket/main/official/official-1.2.0.zrule)（更新 B 站规则版本至 `2026.12.1`，配合 1.8.1 分 P / 合集多集选集下载与清晰度标签映射）
+- **中枢Download 1.6.5 – 1.8.0**：[下载官方包 1.1.0](https://raw.githubusercontent.com/ZhengBo1011/ZhenCangX-RuleMarket/main/official/official-1.1.0.zrule)
+
+请保留原文件，修改后无法通过应用校验。
 
 - 免费版可导入、启用、停用及删除官方包。该包提供 Telegram、哔哩哔哩和 X 的链接规则，仅用于本人有权访问和保存的内容。
 - 登录为可选会员功能。在「官方规则 → 详情 → 凭据授权」中登录后，返回详情核对接收域名并授权。可随时撤回授权或退出登录。
